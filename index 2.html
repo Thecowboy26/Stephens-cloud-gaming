@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>Stephens Cloud Gaming</title>
+<style>
+:root{color-scheme:dark;--bg:#090e1b;--panel:#111a2d;--panel2:#17233a;--line:#263650;--muted:#9aabc4;--blue:#65b7ff;--purple:#9b8cff;--white:#f4f7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#1b3158 0,transparent 42%),var(--bg);color:var(--white);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}
+aside{background:#0c1424;border-right:1px solid var(--line);padding:25px 17px;display:flex;flex-direction:column;gap:26px}
+.brand{display:flex;gap:12px;align-items:center;padding:0 8px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#54baff,#796dff);display:grid;place-items:center;font-size:22px;box-shadow:0 8px 25px #4c8fff44}.brand strong{display:block;letter-spacing:.04em;font-size:14px}.brand small{color:var(--muted)}
+nav{display:grid;gap:7px}nav button{border:0;background:transparent;color:#aebbd0;text-align:left;padding:12px 13px;border-radius:10px;display:flex;gap:12px;align-items:center}nav button.active,nav button:hover{background:#1a2942;color:white}nav span{width:20px;text-align:center}
+.sidebar-note{margin-top:auto;border:1px solid var(--line);background:#111d31;border-radius:14px;padding:14px;color:var(--muted);font-size:12px}.sidebar-note b{color:#dce8ff;display:block;margin-bottom:5px}
+main{padding:30px clamp(18px,4vw,54px);max-width:1500px;width:100%;margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:30px}.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.top h1{font-size:clamp(25px,4vw,36px);margin:4px 0}.sub{color:var(--muted);margin:0}.profile{border:1px solid var(--line);background:#111a2d;padding:9px 13px;border-radius:30px;white-space:nowrap}
+.hero{border:1px solid #304c73;border-radius:22px;padding:clamp(22px,4vw,38px);background:linear-gradient(115deg,#182d4c 0%,#17203a 56%,#28214d 100%);position:relative;overflow:hidden;margin-bottom:27px}.hero:after{content:"";position:absolute;width:270px;height:270px;border-radius:50%;right:7%;top:-115px;border:1px solid #8ccaff33;box-shadow:0 0 0 35px #8ccaff0b,0 0 0 70px #8ccaff08}.hero>*{position:relative;z-index:1}.hero h2{font-size:clamp(25px,4vw,39px);line-height:1.12;max-width:600px;margin:9px 0 12px}.hero p{color:#bdcce1;max-width:590px;margin:0 0 21px}.primary,.secondary,.store-btn{border:0;border-radius:10px;padding:11px 16px;font-weight:750}.primary{background:linear-gradient(100deg,#68bdff,#8c83ff);color:#071326}.secondary{background:#1c2c46;color:#eaf3ff;border:1px solid #344b6b}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:29px}.stat,.panel{border:1px solid var(--line);background:linear-gradient(145deg,#121d31,#0f1728);border-radius:15px;padding:17px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:23px;margin-top:4px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:25px 0 13px}.section-head h2{font-size:19px;margin:0}.search{width:min(260px,48vw);background:#101a2c;border:1px solid var(--line);color:white;border-radius:9px;padding:10px 12px;outline:none}.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.game{border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#111a2b}.cover{height:130px;display:grid;place-items:center;font-size:43px;background:linear-gradient(135deg,#274c72,#252451)}.cover.green{background:linear-gradient(135deg,#1e584d,#182d45)}.cover.orange{background:linear-gradient(135deg,#74402d,#312341)}.cover.purple{background:linear-gradient(135deg,#493e83,#202e53)}.game-info{padding:13px}.game-info strong{display:block}.game-info small{color:var(--muted)}.game-info button{width:100%;margin-top:12px}.stores{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.store{border:1px solid var(--line);background:#111a2b;border-radius:14px;padding:16px}.store .ico{font-size:25px}.store b{display:block;margin:7px 0 2px}.store small{color:var(--muted);display:block;min-height:34px}.store-btn{width:100%;margin-top:12px;background:#1c2c46;border:1px solid #344b6b;color:#eaf3ff;padding:9px;font-size:13px}.store-btn.connected{background:#143c35;border-color:#287e68;color:#baf4df}.page{display:none}.page.active{display:block}.notice{border:1px solid #66552c;background:#292414;color:#f4dfa3;border-radius:12px;padding:13px 15px;font-size:13px;margin-top:18px}.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:13px}.setting-row{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid var(--line)}.setting-row:last-child{border:0}.setting-row small{display:block;color:var(--muted)}footer{color:#71829e;font-size:12px;text-align:center;margin:35px 0 12px}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{padding:13px 15px;border-right:0;border-bottom:1px solid var(--line);gap:12px}.brand{padding:0 3px}nav{display:flex;overflow:auto}nav button{white-space:nowrap;padding:9px 11px}.sidebar-note{display:none}main{padding-top:22px}.games{grid-template-columns:repeat(2,minmax(0,1fr))}.stores{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:19px}.games{grid-template-columns:1fr 1fr;gap:9px}.cover{height:95px}.game-info{padding:10px}.game-info button{padding:9px 5px;font-size:12px}.stores{grid-template-columns:1fr 1fr}.profile{font-size:12px}.top{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+ <div class="brand"><div class="logo">☁</div><div><strong>STEPHENS CLOUD</strong><small>GAMING</small></div></div>
+ <nav>
+  <button class="active" data-page="home"><span>⌂</span>Dashboard</button>
+  <button data-page="library"><span>▦</span>My Library</button>
+  <button data-page="stores"><span>▣</span>Game Stores</button>
+  <button data-page="cloud"><span>☁</span>Cloud PC</button>
+  <button data-page="settings"><span>⚙</span>Settings</button>
+ </nav>
+ <div class="sidebar-note"><b>Cloud status: Not connected</b>This dashboard is ready. A streaming computer still needs to be connected before games can run.</div>
+</aside>
+<main>
+ <div class="top"><div><div class="eyebrow">YOUR GAMING SPACE</div><h1 id="pageTitle">Welcome back, gamer.</h1><p class="sub" id="pageSub">Your games, stores and cloud access in one place.</p></div><button class="profile" id="profileButton" type="button">● &nbsp; <span id="profileName">Guest profile</span></button></div>
+ <section class="page active" id="home">
+  <div class="hero"><div class="eyebrow">STEPHENS CLOUD GAMING</div><h2>Play your games.<br>From almost anywhere.</h2><p>One place to organize your PC game libraries and access a compatible cloud gaming computer.</p><button class="primary" onclick="showPage('library')">Explore my library&nbsp; →</button></div>
+  <div class="stats"><div class="stat"><small>Games in library</small><strong id="gameCount">4</strong></div><div class="stat"><small>Stores connected</small><strong id="storeCount">0 / 4</strong></div><div class="stat"><small>Cloud PC</small><strong style="font-size:17px;color:#f3cf83">Not connected</strong></div></div>
+  <div class="section-head"><h2>Recently added games</h2><button class="secondary" onclick="showPage('library')">View library</button></div>
+  <div class="games" id="homeGames"></div>
+  <div class="notice">Demo stage: this is a working website interface. Actual game streaming and store sign-in require separate supported services. Never enter your store password into this demo.</div>
+ </section>
+ <section class="page" id="library">
+  <div class="section-head"><h2>My game library</h2><button class="primary" id="addGameButton" type="button">＋ Add a game</button></div>
+  <div class="section-head" style="margin-top:0"><input class="search" id="gameSearch" placeholder="Search games…" aria-label="Search games"></div>
+  <div class="games" id="allGames"></div>
+ </section>
+ <section class="page" id="stores">
+  <div class="section-head"><h2>Connect your game stores</h2></div>
+  <p class="sub">These buttons are placeholders for secure, official account authorization. They do not collect or store passwords.</p>
+  <div class="stores" id="storeGrid"></div>
+  <div class="notice">Account linking will only be enabled through each provider's official sign-in/authorization flow, where supported. Connecting a store does not guarantee every game can be streamed.</div>
+ </section>
+ <section class="page" id="cloud">
+  <div class="panel"><div class="eyebrow">REMOTE GAMING COMPUTER</div><h2>Cloud PC connection</h2><p class="sub">Your games need a remote PC with compatible hardware and streaming software. This free website host does not supply a gaming GPU.</p><div class="setting-row"><div><b>Connection status</b><small>No cloud computer connected</small></div><b style="color:#f3cf83">Offline</b></div><div class="setting-row"><div><b>Streaming quality</b><small>Will be configurable after a server is connected</small></div><span>—</span></div><div class="setting-row"><div><b>Controller support</b><small>Browser controls can be added with a streaming provider</small></div><span>Pending</span></div><p style="margin-top:18px"><button class="secondary" onclick="alert('Cloud streaming is not connected yet. The next step is choosing a compatible remote gaming host.')">Check connection</button></p></div>
+ </section>
+ <section class="page" id="settings">
+  <div class="panel"><h2>Settings</h2><div class="setting-row"><div><b>Profile name</b><small>Shown on this browser only</small></div><button class="secondary" id="editProfileButton" type="button">Edit name</button></div><div class="setting-row"><div><b>Appearance</b><small>Dark gaming theme</small></div><span>Dark</span></div><div class="setting-row"><div><b>Data</b><small>Store connection demo state is saved in this browser only</small></div><button class="secondary" onclick="resetDemo()">Reset demo</button></div><div class="setting-row"><div><b>Security</b><small>No passwords or payment details are requested by this demo.</small></div><span>Protected</span></div></div>
+ </section>
+ <footer>STEPHENS CLOUD GAMING · Early prototype · Not affiliated with Steam, Epic, Xbox or Ubisoft</footer>
+</main>
+</div>
+<script>
+const starterGames=[
+ {name:"Fortnite",store:"Epic Games",icon:"🪂",genre:"Battle Royale",tone:"purple"},
+ {name:"Rocket League",store:"Epic Games",icon:"🚗",genre:"Sports",tone:"orange"},
+ {name:"Minecraft",store:"Microsoft",icon:"⛏️",genre:"Sandbox",tone:"green"},
+ {name:"Euro Truck Simulator 2",store:"Steam",icon:"🚛",genre:"Simulation",tone:""}
+];
+let games=JSON.parse(localStorage.getItem("scg_games")||"null")||starterGames;
+let profileName=localStorage.getItem("scg_profile")||"Guest";
+const stores=[["Epic Games","🎮","Epic Games Store"],["Steam","♨","Steam Library"],["Xbox","✕","Xbox PC games"],["Ubisoft Connect","🌀","Ubisoft PC games"]];
+let connected=JSON.parse(localStorage.getItem("scg_stores")||"{}");
+function gameCard(g){return `<article class="game"><div class="cover ${g.tone}">${g.icon}</div><div class="game-info"><strong>${g.name}</strong><small>${g.store} · ${g.genre}</small><button class="secondary" onclick="launchGame('${g.name.replaceAll("'","\\'")}')">View game</button></div></article>`}
+function renderGames(){document.getElementById("homeGames").innerHTML=games.slice(0,3).map(gameCard).join("");filterGames();document.getElementById("gameCount").textContent=games.length}
+function filterGames(){let q=(document.getElementById("gameSearch")?.value||"").toLowerCase();let found=games.filter(g=>(g.name+" "+g.store+" "+g.genre).toLowerCase().includes(q));document.getElementById("allGames").innerHTML=found.length?found.map(gameCard).join(""):'<div class="empty">No games match your search.</div>'}
+function renderStores(){document.getElementById("storeGrid").innerHTML=stores.map(([name,icon,desc])=>`<div class="store"><div class="ico">${icon}</div><b>${name}</b><small>${desc}</small><button class="store-btn ${connected[name]?'connected':''}" onclick="connectStore('${name}')">${connected[name]?'✓ Demo connected':'Connect account'}</button></div>`).join("");let n=Object.values(connected).filter(Boolean).length;document.getElementById("storeCount").textContent=n+" / 4"}
+function connectStore(name){alert(name+" connection is not enabled yet. The next release needs the provider's approved sign-in integration. Never type your store password into this prototype.");}
+function launchGame(name){alert(name+" selected. Game launching will be available after a compatible cloud gaming PC and streaming connection are set up.");}
+function showPage(p){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===p));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===p));const titles={home:["Welcome back, gamer.","Your games, stores and cloud access in one place."],library:["My Library","Browse and search your games."],stores:["Game Stores","Your gaming accounts, connected securely."],cloud:["Cloud PC","Your remote gaming computer and stream settings."],settings:["Settings","Manage your Stephens Cloud Gaming experience."]};document.getElementById("pageTitle").textContent=titles[p][0];document.getElementById("pageSub").textContent=titles[p][1];}
+function saveGames(){localStorage.setItem("scg_games",JSON.stringify(games));}
+function addGame(){const name=prompt("Game title:");if(!name||!name.trim())return;const store=prompt("Store or platform (for example Steam, Epic Games, Xbox):","My games");if(store===null)return;const clean=name.trim();if(games.some(g=>g.name.toLowerCase()===clean.toLowerCase())){alert("That game is already in your library.");return;}games.push({name:clean,store:store.trim()||"My games",icon:"🎮",genre:"Added by you",tone:""});saveGames();renderGames();}
+function editProfile(){const next=prompt("Choose a display name:",profileName);if(next===null)return;profileName=next.trim()||"Guest";localStorage.setItem("scg_profile",profileName);document.getElementById("profileName").textContent=profileName+" profile";}
+function resetDemo(){if(confirm("Reset this browser's demo profile and custom library?")){["scg_stores","scg_games","scg_profile"].forEach(k=>localStorage.removeItem(k));connected={};games=starterGames;profileName="Guest";document.getElementById("profileName").textContent="Guest profile";renderGames();renderStores();}}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.getElementById("gameSearch").addEventListener("input",filterGames);
+document.getElementById("addGameButton").addEventListener("click",addGame);
+document.getElementById("profileButton").addEventListener("click",editProfile);
+document.getElementById("editProfileButton").addEventListener("click",editProfile);
+document.getElementById("profileName").textContent=profileName+" profile";
+renderGames();renderStores();
+</script>
+</body></html>
